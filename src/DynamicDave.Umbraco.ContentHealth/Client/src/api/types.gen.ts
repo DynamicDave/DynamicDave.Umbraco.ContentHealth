@@ -9,13 +9,13 @@ export type BrokenLinkModel = {
     sourceName: string;
     sourcePath: string;
     sourceDocumentTypeAlias: string;
-    culture?: string | null;
+    culture?: null | string;
     propertyAlias: string;
     propertyName: string;
     isDraft: boolean;
     targetKey: string;
     targetType: LinkTargetType;
-    targetName?: string | null;
+    targetName?: null | string;
     status: LinkStatus;
     checkedUtc: string;
 };
@@ -42,7 +42,7 @@ export type DocumentTypeOptionModel = {
 export type IncomingLinkModel = {
     sourceKey: string;
     sourceName: string;
-    culture?: string | null;
+    culture?: null | string;
     propertyName: string;
     isDraft: boolean;
     status: LinkStatus;
@@ -66,12 +66,12 @@ export type ScanPhase = 'Idle' | 'Requested' | 'Running';
 export type ScanStatusModel = {
     phase: ScanPhase;
     neverScanned: boolean;
-    startedUtc?: string | null;
-    completedUtc?: string | null;
+    startedUtc?: null | string;
+    completedUtc?: null | string;
     documentsTotal: number;
     documentsDone: number;
     documentsFailed: number;
-    lastError?: string | null;
+    lastError?: null | string;
 };
 
 export type StatusCountModel = {
@@ -104,6 +104,10 @@ export type GetBrokenLinksErrors = {
      * The resource is protected and requires an authentication token
      */
     401: unknown;
+    /**
+     * The authenticated user does not have access to this resource
+     */
+    403: unknown;
 };
 
 export type GetBrokenLinksResponses = {
@@ -137,6 +141,10 @@ export type ExportBrokenLinksErrors = {
      * The resource is protected and requires an authentication token
      */
     401: unknown;
+    /**
+     * The authenticated user does not have access to this resource
+     */
+    403: unknown;
 };
 
 export type ExportBrokenLinksResponses = {
@@ -199,6 +207,10 @@ export type RequestScanErrors = {
      */
     401: unknown;
     /**
+     * The authenticated user does not have access to this resource
+     */
+    403: unknown;
+    /**
      * Conflict
      */
     409: unknown;
@@ -223,6 +235,10 @@ export type GetSummaryErrors = {
      * The resource is protected and requires an authentication token
      */
     401: unknown;
+    /**
+     * The authenticated user does not have access to this resource
+     */
+    403: unknown;
 };
 
 export type GetSummaryResponses = {

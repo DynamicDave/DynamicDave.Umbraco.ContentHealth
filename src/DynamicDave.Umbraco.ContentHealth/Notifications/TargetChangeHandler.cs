@@ -20,7 +20,7 @@ internal sealed class TargetChangeHandler(
     LinkIndexer indexer,
     IDocumentNavigationQueryService documentNavigation,
     IMediaNavigationQueryService mediaNavigation,
-    IPublishStatusManagementService publishStatusManagement,
+    IDocumentPublishStatusManagementService publishStatusManagement,
     IServerRoleAccessor serverRoleAccessor,
     ILogger<TargetChangeHandler> logger) :
     INotificationHandler<ContentCacheRefresherNotification>,
@@ -73,12 +73,12 @@ internal sealed class TargetChangeHandler(
         Func<Guid, CancellationToken, Task> reload;
         try
         {
-            // Declared on IPublishStatusManagementService in Umbraco 17 but on its new base interface in 18, so bind
-            // it by name, only when needed.
+            // Moved between interfaces in earlier Umbraco majors, so bind it by name, only when needed. Umbraco 19
+            // declares it on IDocumentPublishStatusManagementService.
             reload = InterfaceMethod.Bind<Func<Guid, CancellationToken, Task>>(
                 publishStatusManagement,
-                typeof(IPublishStatusManagementService),
-                nameof(IPublishStatusManagementService.AddOrUpdateStatusWithDescendantsAsync));
+                typeof(IDocumentPublishStatusManagementService),
+                nameof(IDocumentPublishStatusManagementService.AddOrUpdateStatusWithDescendantsAsync));
         }
         catch (Exception exception)
         {

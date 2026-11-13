@@ -8,8 +8,7 @@ using Umbraco.Cms.Infrastructure.BackgroundJobs;
 namespace DynamicDave.Umbraco.ContentHealth.Scanning;
 
 /// <summary>
-/// Checks every minute whether a full scan is due (first run, requested, nightly) and runs it. Compiled against the
-/// Umbraco 17 interface; the members Umbraco 18 added have default implementations.
+/// Checks every minute whether a full scan is due (first run, requested, nightly) and runs it.
 /// </summary>
 internal sealed class FullScanJob(
     ScanStateStore store,
@@ -28,9 +27,14 @@ internal sealed class FullScanJob(
     // One scanning server in a load-balanced setup.
     public ServerRole[] ServerRoles => [ServerRole.Single, ServerRole.SchedulingPublisher];
 
-    public event EventHandler PeriodChanged { add { } remove { } }
+    // Back-off when Umbraco skips a run (runtime not ready, wrong server role, not main domain); Umbraco's default.
+    public TimeSpan IgnoredDelay => TimeSpan.FromMinutes(1);
 
-    public Task RunJobAsync()
+    public event EventHandler? PeriodChanged { add { } remove { } }
+
+    public event EventHandler? IgnoredDelayChanged { add { } remove { } }
+
+    public Task RunJobAsync(CancellationToken cancellationToken)
     {
         if (runtimeState.Level != RuntimeLevel.Run)
         {

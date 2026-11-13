@@ -10,7 +10,7 @@ public class BrowseAccessTests
     private const string Update = "Umb.Document.Update";
 
     private static IReadOnlyUserGroup Group(string[] permissions, params IGranularPermission[] granular)
-        => new ReadOnlyUserGroup(1, Guid.NewGuid(), "Group", null, null, null, "group", [], [], permissions.ToHashSet(), granular.ToHashSet(), true);
+        => new ReadOnlyUserGroup(1, Guid.NewGuid(), "Group", null, null, null, null, null, null, "group", [], [], permissions.ToHashSet(), granular.ToHashSet(), true, false);
 
     private static DocumentGranularPermission Document(Guid key, string permission) => new() { Key = key, Permission = permission };
 

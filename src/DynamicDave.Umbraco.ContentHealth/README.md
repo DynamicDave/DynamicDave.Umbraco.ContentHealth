@@ -11,7 +11,7 @@ Links are found in rich text, content pickers, multinode treepickers, multi URL 
 
     dotnet add package DynamicDave.Umbraco.ContentHealth
 
-Supported Umbraco versions: **17.x and 18.x** (net10.0), tested on 17.0.0, 17.7.0 and 18.2.1. The backoffice UI is available in English, Dutch, German, French and Danish.
+Supported Umbraco versions: **19.x** (net11.0), tested on 19.0.0-rc1. For Umbraco 17 and 18, use version 18.0.x of this package. The backoffice UI is available in English, Dutch, German, French and Danish.
 
 ## How it works
 
@@ -21,7 +21,7 @@ Sites with `Umbraco:CMS:Unattended:PackageMigrationsUnattended` set to `false` m
 
 A link that is only in a page's unpublished draft is listed as "Draft only", so you can fix it before publishing.
 
-Since Umbraco 17.2, Umbraco does not refresh its publish status after a page is restored from the recycle bin. The package reloads it for the restored page and its descendants, so links to it are reported as unpublished.
+Umbraco does not refresh its publish status after a page is restored from the recycle bin. The package reloads it for the restored page and its descendants, so links to it are reported as unpublished.
 
 ## Configuration
 
@@ -62,7 +62,7 @@ Full scans and link status updates run on the scheduling server (or the single s
 ## Limitations
 
 - External links are not checked.
-- Only documents are scanned as a source, not media, members or Umbraco 18 library elements.
+- Only documents are scanned as a source, not media, members or library elements.
 - Only values without a segment are scanned.
 - The location of a link is the property and language, not the block inside the property.
 - The Link health tab shows no count badge.

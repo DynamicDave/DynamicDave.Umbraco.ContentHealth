@@ -12,7 +12,7 @@ Find broken internal links before your visitors do. Content Health finds links t
 
 ## Compatibility
 
-- Umbraco **17 and 18** (.NET 10)
+- Umbraco **19** (.NET 11). For Umbraco 17 and 18, use version 18.0.x
 - Backoffice UI in English, Dutch, German, French and Danish
 - Free and open source (MIT)
 

@@ -11,15 +11,15 @@ namespace DynamicDave.Umbraco.ContentHealth.Status;
 public sealed class UmbracoTargetStateSource(
     IDocumentNavigationQueryService documentNavigation,
     IMediaNavigationQueryService mediaNavigation,
-    IPublishStatusQueryService publishStatus) : ITargetStateSource
+    IDocumentPublishStatusQueryService publishStatus) : ITargetStateSource
 {
-    // These two members are declared on IPublishStatusQueryService in Umbraco 17 but on its new base interface in 18,
-    // so a compiled call would throw MissingMethodException on one of the two. Bind them by name at runtime.
+    // Bound by name at runtime: these members moved between interfaces in earlier Umbraco majors, where a compiled
+    // call threw MissingMethodException. Umbraco 19 declares them on IDocumentPublishStatusQueryService.
     private readonly Func<Guid, string, bool> _isDocumentPublished =
-        InterfaceMethod.Bind<Func<Guid, string, bool>>(publishStatus, typeof(IPublishStatusQueryService), nameof(IPublishStatusQueryService.IsDocumentPublished));
+        InterfaceMethod.Bind<Func<Guid, string, bool>>(publishStatus, typeof(IDocumentPublishStatusQueryService), nameof(IDocumentPublishStatusQueryService.IsPublished));
 
     private readonly Func<Guid, bool> _hasPublishedAncestorPath =
-        InterfaceMethod.Bind<Func<Guid, bool>>(publishStatus, typeof(IPublishStatusQueryService), nameof(IPublishStatusQueryService.HasPublishedAncestorPath));
+        InterfaceMethod.Bind<Func<Guid, bool>>(publishStatus, typeof(IDocumentPublishStatusQueryService), nameof(IDocumentPublishStatusQueryService.HasPublishedAncestorPath));
 
     public TargetPresence GetPresence(Guid key, LinkTargetType type)
     {
