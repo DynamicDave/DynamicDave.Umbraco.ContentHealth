@@ -13,7 +13,6 @@ public class ContentHealthMigrationPlan : PackageMigrationPlan
     protected override void DefinePlan() => To<CreateLinkTable>("dynamicdave-contenthealth-1-link-table");
 }
 
-// AsyncMigrationBase exists in Umbraco 17 and 18; MigrationBase was removed in 18.
 public class CreateLinkTable(IMigrationContext context) : AsyncMigrationBase(context)
 {
     protected override Task MigrateAsync()

@@ -99,7 +99,7 @@ public sealed class LinkQueryService(
 
         var sources = GetEntities(UmbracoObjectTypes.Document, rows.Select(r => r.SourceKey));
 
-        // HasContentRootAccess is not publicly available in 17.x; root access is signalled by start node -1.
+        // HasContentRootAccess is internal to Umbraco; root access is signalled by start node -1.
         var calculated = user.CalculateContentStartNodeIds(entityService, appCaches);
         var startNodes = StartNodeAccess.Resolve(calculated?.Contains(-1) == true, calculated);
         var canBrowse = BrowsePermission(user);

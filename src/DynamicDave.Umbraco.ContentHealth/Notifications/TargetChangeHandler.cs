@@ -14,7 +14,7 @@ namespace DynamicDave.Umbraco.ContentHealth.Notifications;
 /// <summary>
 /// Recalculates the status of links to documents and media that changed. Cache refresher notifications are published
 /// after Umbraco has updated its in-memory navigation and publish status, so the status checks see the new state
-/// (except after a restore from the recycle bin on Umbraco 17.2+, which this handler repairs first).
+/// (except after a restore from the recycle bin, which this handler repairs first).
 /// </summary>
 internal sealed class TargetChangeHandler(
     LinkIndexer indexer,
@@ -59,7 +59,7 @@ internal sealed class TargetChangeHandler(
             .Select(p => p.Key!.Value)
             .ToList();
 
-    // Umbraco 17.2+ does not refresh its publish status cache for tree changes without cultures. A restore from the
+    // Umbraco does not refresh its publish status cache for tree changes without cultures. A restore from the
     // recycle bin unpublishes the document without them, so the cache would keep saying "published".
     // Failures are logged per key, so the status recalculation still runs.
     private void ReloadPublishStatus(IEnumerable<ContentCacheRefresher.JsonPayload> payloads)
@@ -70,27 +70,12 @@ internal sealed class TargetChangeHandler(
             return;
         }
 
-        Func<Guid, CancellationToken, Task> reload;
-        try
-        {
-            // Moved between interfaces in earlier Umbraco majors, so bind it by name, only when needed. Umbraco 19
-            // declares it on IDocumentPublishStatusManagementService.
-            reload = InterfaceMethod.Bind<Func<Guid, CancellationToken, Task>>(
-                publishStatusManagement,
-                typeof(IDocumentPublishStatusManagementService),
-                nameof(IDocumentPublishStatusManagementService.AddOrUpdateStatusWithDescendantsAsync));
-        }
-        catch (Exception exception)
-        {
-            logger.LogWarning(exception, "Content health could not reload Umbraco's publish status after a restore; links to restored documents may count as published until they change again");
-            return;
-        }
-
         foreach (var key in keys)
         {
             try
             {
-                reload(key, CancellationToken.None).GetAwaiter().GetResult();
+                // The synchronous variant, like Umbraco's own cache refresher: this handler runs on the saving thread.
+                publishStatusManagement.AddOrUpdateStatusWithDescendants(key);
             }
             catch (Exception exception)
             {

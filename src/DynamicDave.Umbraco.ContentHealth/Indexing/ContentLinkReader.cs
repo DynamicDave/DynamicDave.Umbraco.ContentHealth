@@ -30,7 +30,8 @@ public sealed class ContentLinkReader(PropertyEditorCollection propertyEditors, 
             foreach (var culture in propertyCultures)
             {
                 // Segments are not scanned: only the value without segment.
-                var live = PublishedState.IsPublished(content, culture)
+                var published = culture is null ? content.Published : content.IsCulturePublished(culture);
+                var live = published
                     ? Targets(editor, property.GetValue(culture, null, published: true))
                     : [];
                 var edited = Targets(editor, property.GetValue(culture, null, published: false));
