@@ -11,7 +11,7 @@ Links are found in rich text, content pickers, multinode treepickers, multi URL 
 
     dotnet add package DynamicDave.Umbraco.ContentHealth
 
-Supported Umbraco versions: **19.x** (net11.0), tested on 19.0.0-rc1. For Umbraco 17 and 18, use version 18.0.x of this package. The backoffice UI is available in English, Dutch, German, French and Danish.
+Supported Umbraco versions: **19.x** (net11.0), tested on 19.0.0. For Umbraco 17 and 18, use version 18.0.x of this package. The backoffice UI is available in English, Dutch, German, French and Danish.
 
 ## How it works
 
